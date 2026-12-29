@@ -1,20 +1,26 @@
-cmake_minimum_required(VERSION 3.21)
-project(trigger-engine VERSION 1.0.0)
+cmake_minimum_required(VERSION 3.25)
 
-set(CMAKE_CXX_STANDARD 20)
+project(trigger-engine VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-if (NOT DEFINED ENV{GEODE_SDK})
-    message(FATAL_ERROR "Geode SDK not found")
+if(NOT DEFINED ENV{GEODE_SDK} OR "$ENV{GEODE_SDK}" STREQUAL "")
+    message(FATAL_ERROR
+        "Geode SDK not found. Set the GEODE_SDK environment variable to your Geode SDK directory."
+    )
 endif()
 
-add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
+message(STATUS "Using Geode SDK: $ENV{GEODE_SDK}")
 
-add_library(trigger-engine MODULE
-    src/main.cpp
-    src/BeigeTrigger.cpp
+file(GLOB_RECURSE MOD_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
 )
 
-target_include_directories(trigger-engine PRIVATE src)
+add_library(${PROJECT_NAME} SHARED ${MOD_SOURCES})
 
-setup_geode_mod(trigger-engine)
+add_subdirectory("$ENV{GEODE_SDK}" "${CMAKE_CURRENT_BINARY_DIR}/geode")
+
+setup_geode_mod(${PROJECT_NAME})
