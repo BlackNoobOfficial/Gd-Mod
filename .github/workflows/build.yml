@@ -1,22 +1,28 @@
 name: Build Geode Mod
+
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Clean build
-        run: rm -rf build build-android64
-
-      - uses: geode-sdk/build-geode-mod@main
-        id: build
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: v4.0.0
           target: Android64
-          combine: true
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: Build Output
-          path: ${{ steps.build.outputs.build-output }}
+          name: Trigger-Engine
+          path: output/*.geode
+          if-no-files-found: error
