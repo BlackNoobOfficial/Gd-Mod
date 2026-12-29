@@ -1,0 +1,11 @@
+{
+    "geode": "v4.0.0",
+    "gd": {
+        "android": "2.206"
+    },
+    "id": "creators.trigger-engine",
+    "version": "1.0.0",
+    "name": "Creators Trigger Engine",
+    "developer": "BlackNoobOfficial",
+    "description": "Бежевый триггер строительства"
+}
