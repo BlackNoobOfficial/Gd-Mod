@@ -6,11 +6,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Clean build
+        run: rm -rf build build-android64
+
       - uses: geode-sdk/build-geode-mod@main
         id: build
         with:
           target: Android64
           combine: true
+
       - uses: actions/upload-artifact@v4
         with:
           name: Build Output
