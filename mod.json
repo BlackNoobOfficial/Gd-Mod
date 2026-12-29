@@ -4,11 +4,5 @@
     "version": "1.0.0",
     "name": "Creators Trigger Engine",
     "developer": "BlackNoobOfficial",
-    "description": "Бежевый триггер строительства с режимами Touch/Press/Action",
-    "dependencies": [
-        {
-            "id": "geode.node-ids",
-            "version": ">=v1.0.0"
-        }
-    ]
+    "description": "Бежевый триггер строительства с режимами Touch/Press/Action"
 }

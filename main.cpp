@@ -6,7 +6,7 @@
 
 using namespace geode::prelude;
 
-// Кнопка "BEIGE" в редакторе — открывает меню настроек
+// ================= Кнопка BEIGE в редакторе + меню настроек =================
 class $modify(BeigeEditorUI, EditorUI) {
     bool init(LevelEditorLayer* layer) {
         if (!EditorUI::init(layer)) return false;
@@ -21,7 +21,6 @@ class $modify(BeigeEditorUI, EditorUI) {
             menu_selector(BeigeEditorUI::openBeigeMenu)
         );
         btn->setPosition({100, 100});
-        btn->setTag(9999);
         menu->addChild(btn);
 
         return true;
@@ -84,7 +83,6 @@ class $modify(BeigeEditorUI, EditorUI) {
 
         auto input = geode::TextInput::create(200, "1,2,3");
         input->setPosition({0, -140});
-        input->setID("target-ids-input");
         popup->addChild(input);
 
         auto confirmBtn = cocos2d::CCMenuItemLabel::create(
@@ -117,43 +115,27 @@ class $modify(BeigeEditorUI, EditorUI) {
     }
 };
 
-// Обработка Touch/Press в PlayLayer
+// ================= PlayLayer: Press / Action =================
 class $modify(BeigePlayLayer, PlayLayer) {
     bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
-        return true;
-    }
-
-    void onEnter() {
-        PlayLayer::onEnter();
-        this->scheduleUpdate();
-    }
-
-    void update(float dt) {
-        PlayLayer::update(dt);
+        return PlayLayer::init(level, useReplay, dontCreateObjects);
     }
 
     bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) {
         if (PlayLayer::ccTouchBegan(touch, event)) {
-            this->activatePressTriggers();
+            log::info("Press triggers activated");
             return true;
         }
         return false;
     }
-
-    void activatePressTriggers() {
-        log::info("Press triggers activated");
-    }
 };
 
-// Регистрация бежевого триггера в категории Creators
+// ================= LevelEditorLayer: регистрация объекта 9001 =================
 class $modify(BeigeLevelEditorLayer, LevelEditorLayer) {
     GameObject* createObject(int objectID, cocos2d::CCPoint position) {
         if (objectID == 9001) {
             auto obj = GameObject::createWithKey(9001);
-            if (!obj) {
-                obj = GameObject::createWithKey(1);
-            }
+            if (!obj) obj = GameObject::createWithKey(1);
             obj->setPosition(position);
             obj->setColor({222, 184, 135});
             obj->m_objectID = 9001;
